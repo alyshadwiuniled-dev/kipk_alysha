@@ -1,0 +1,45 @@
+{
+    "version": "3.1.0-UAS-Enhanced",
+    "institution": "Universitas Lembah Dempo",
+    "last_updated": "2026-12-17 15:30:00",
+    "bobot_khusus": {
+        "aktif_dtsen": 100,
+        "no_kip": 100,
+        "no_kks": 100,
+        "desil": {
+            "1": 150,
+            "2": 100,
+            "3": 70,
+            "4": 30
+        }
+    },
+    "bobot_prioritas_umum": {
+        "P1": 30,
+        "P2": 25,
+        "P3": 20,
+        "P4": 15,
+        "P5": 10,
+        "P6": 5
+    },
+    "kriteria_jarak": {
+        "deskripsi": "Kriteria Ke-15: Jarak Pusat Kota (KM) Wilayah Pagar Alam & Sekitarnya",
+        "batas_km": {
+            "P1_gt": 30,
+            "P2_range": [21, 30],
+            "P3_range": [11, 20],
+            "P4_range": [5, 10],
+            "P5_lt": 5
+        }
+    },
+    "bobot_pengali_kriteria": {
+        "pekerjaan_ortu": 1.0,
+        "penghasilan_ortu": 1.0,
+        "kartu_khusus": 1.0,
+        "jarak_pusat_kota": 1.0
+    },
+    "fuzzy_membership": {
+        "sangat_layak_min": 0.72,
+        "layak_min": 0.55,
+        "dipertimbangkan_min": 0.38
+    }
+}
