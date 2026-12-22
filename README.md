@@ -6,7 +6,7 @@ Metode: *Fuzzy Decision Support System* (FDSS 15 Kriteria + *Trapezoidal/Triangu
 ---
 
 ## Link Aplikasi Web Streamlit
-- **Streamlit Community Cloud:** `https://<username>-spk-fdss-kip-unived.streamlit.app` *(perbarui setelah deploy ke Streamlit Cloud)*
+- **Streamlit Community Cloud:** `https://kipkalysha-2026.streamlit.app/' *(perbarui setelah deploy ke Streamlit Cloud)*
 
 ---
 
@@ -19,7 +19,7 @@ SPK-FDSS-KIP-UNIVED/
 ├── app.py                                          # Aplikasi utama Multi-Portal Streamlit Web App
 ├── fdss_engine.py                                  # Modul inti mesin pakar, data cleaning, & inferensi Fuzzy
 ├── rules_config.json                               # Basis pengetahuan pakar & parameter dinamis
-├── UAS_Capstone_FDSS_KIP_Unived_[NIM]_[Nama].ipynb # Notebook Colab (Tahap 1-8 + Sensitivitas & SAW)
+├── UAS_Capstone_FDSS_KIP_Unived_[2431022]_[Alysha_Dwi_Rahayu].ipynb # Notebook Colab (Tahap 1-8 + Sensitivitas & SAW)
 └── Laporan_Evaluasi_Rekomendasi_UAS.md             # Dokumen Audit, Sensitivitas, & Rekomendasi
 ```
 
