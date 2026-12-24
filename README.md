@@ -1,4 +1,4 @@
-# SPK-FDSS-KIP-UNIVED
+# kipk_alysha
 
 **Sistem Pendukung Keputusan Seleksi KIP Kuliah Universitas Lembah Dempo**  
 Metode: *Fuzzy Decision Support System* (FDSS 15 Kriteria + *Trapezoidal/Triangular Membership* & Defuzzifikasi *Centroid*) berbasis Web Multi-Portal Streamlit & SQLite WAL Mode.
@@ -6,14 +6,14 @@ Metode: *Fuzzy Decision Support System* (FDSS 15 Kriteria + *Trapezoidal/Triangu
 ---
 
 ## Link Aplikasi Web Streamlit
-- **Streamlit Community Cloud:** `https://kipkalysha-2026.streamlit.app/' *(perbarui setelah deploy ke Streamlit Cloud)*
+- **Streamlit Community Cloud:** `https://kipkalysha-2026.streamlit.app/'
 
 ---
 
 ## Struktur Direktori Repositori
 
 ```text
-SPK-FDSS-KIP-UNIVED/
+kipk_alysha/
 ├── README.md                                       # Dokumentasi sistem, arsitektur, & link Streamlit
 ├── requirements.txt                                # Daftar pustaka (streamlit, scikit-fuzzy, dll.)
 ├── app.py                                          # Aplikasi utama Multi-Portal Streamlit Web App
