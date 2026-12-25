@@ -34,67 +34,318 @@ st.markdown("""
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     html, body, [class*="css"] { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-    .hero-header {
-        background: linear-gradient(135deg, #0B192C 0%, #1E3E62 60%, #2C5364 100%);
-        padding: 1.85rem 2.25rem;
-        border-radius: 18px;
-        color: #FFFFFF;
-        margin-bottom: 1.4rem;
-        border-left: 6px solid #F59E0B;
-        box-shadow: 0 12px 28px rgba(11, 25, 44, 0.18);
+    /* ==========================================================================
+       KEYFRAMES: ANIMASI HALUS & INTERAKTIVITAS HIDUP
+       ========================================================================== */
+    @keyframes fadeSlideUp {
+        0% { opacity: 0; transform: translateY(14px); }
+        100% { opacity: 1; transform: translateY(0); }
     }
-    .hero-header h1 { font-size: 1.75rem; font-weight: 800; margin: 0 0 0.35rem 0; color: #FFFFFF; }
-    .hero-header p { font-size: 0.95rem; color: #E2E8F0; margin: 0; }
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    @keyframes livePulse {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+        70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes floatOrb {
+        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+        50% { transform: translate(-12px, 10px) scale(1.08); opacity: 0.55; }
+    }
+
+    /* ==========================================================================
+       HERO HEADER DENGAN AMBIENT GRADIENT & FLOATING ORB
+       ========================================================================== */
+    .hero-header {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #0B192C 0%, #1E3E62 45%, #2C5364 80%, #16324F 100%);
+        background-size: 200% 200%;
+        animation: gradientShift 14s ease infinite, fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        padding: 1.9rem 2.3rem;
+        border-radius: 20px;
+        color: #FFFFFF;
+        margin-bottom: 1.5rem;
+        border-left: 6px solid #F59E0B;
+        box-shadow: 0 14px 34px rgba(11, 25, 44, 0.22);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .hero-header::before {
+        content: "";
+        position: absolute;
+        top: -60px;
+        right: -40px;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(245, 158, 11, 0) 70%);
+        animation: floatOrb 8s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .hero-header::after {
+        content: "";
+        position: absolute;
+        bottom: -80px;
+        right: 140px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 70%);
+        animation: floatOrb 11s ease-in-out infinite reverse;
+        pointer-events: none;
+    }
+    .hero-header:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 40px rgba(11, 25, 44, 0.26);
+    }
+    .hero-header h1 {
+        position: relative;
+        z-index: 1;
+        font-size: 1.75rem;
+        font-weight: 800;
+        margin: 0 0 0.35rem 0;
+        color: #FFFFFF;
+        letter-spacing: -0.015em;
+    }
+    .hero-header p {
+        position: relative;
+        z-index: 1;
+        font-size: 0.95rem;
+        color: #E2E8F0;
+        margin: 0;
+    }
 
     .realtime-pill {
+        position: relative;
+        z-index: 1;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        background: rgba(16, 185, 129, 0.18);
-        border: 1px solid #10B981;
+        gap: 9px;
+        background: rgba(16, 185, 129, 0.16);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(16, 185, 129, 0.65);
         color: #A7F3D0;
-        padding: 4px 12px;
+        padding: 5px 14px;
         border-radius: 999px;
         font-size: 0.78rem;
         font-weight: 600;
-        margin-bottom: 0.7rem;
+        margin-bottom: 0.75rem;
+        transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .realtime-pill:hover {
+        background: rgba(16, 185, 129, 0.26);
+        transform: scale(1.02);
+    }
+    .live-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #10B981;
+        display: inline-block;
+        animation: livePulse 2s infinite;
     }
 
+    /* ==========================================================================
+       KPI CARDS: TACTILE SPRING HOVER & TOP ACCENT BAR
+       ========================================================================== */
     .kpi-card {
+        position: relative;
+        overflow: hidden;
         background: #FFFFFF;
-        padding: 1.15rem;
-        border-radius: 14px;
+        padding: 1.25rem 1.15rem;
+        border-radius: 16px;
         border: 1px solid #E2E8F0;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
         text-align: center;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+    .kpi-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 36%;
+        height: 3.5px;
+        transform: translateX(-50%);
+        border-radius: 0 0 6px 6px;
+        background: linear-gradient(90deg, #1E3E62, #38BDF8);
+        transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kpi-card.kpi-2::before { background: linear-gradient(90deg, #2563EB, #60A5FA); }
+    .kpi-card.kpi-3::before { background: linear-gradient(90deg, #059669, #34D399); }
+    .kpi-card.kpi-4::before { background: linear-gradient(90deg, #D97706, #FBBF24); }
+    .kpi-card.kpi-1 { animation-delay: 0.04s; }
+    .kpi-card.kpi-2 { animation-delay: 0.10s; }
+    .kpi-card.kpi-3 { animation-delay: 0.16s; }
+    .kpi-card.kpi-4 { animation-delay: 0.22s; }
     .kpi-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+        transform: translateY(-5px) scale(1.012);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.10);
+        border-color: rgba(37, 99, 235, 0.35);
+    }
+    .kpi-card:hover::before {
+        width: 100%;
     }
     .kpi-card span {
-        font-size: 0.78rem;
+        font-size: 0.77rem;
         font-weight: 700;
         color: #64748B;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.06em;
     }
     .kpi-card h2 {
-        font-size: 1.85rem;
+        font-size: 1.95rem;
         font-weight: 800;
-        margin: 0.25rem 0 0 0;
+        margin: 0.3rem 0 0 0;
         color: #0F172A;
+        transition: transform 0.25s ease;
+    }
+    .kpi-card:hover h2 {
+        transform: scale(1.04);
+    }
+
+    /* ==========================================================================
+       SIDEBAR BRAND, ROLE BADGE & MENU INTERAKTIF
+       ========================================================================== */
+    .sidebar-brand-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #0B192C, #1E3E62);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        border: 2px solid #F59E0B;
+        box-shadow: 0 6px 14px rgba(11, 25, 44, 0.18);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .sidebar-brand-wrap:hover .sidebar-brand-icon {
+        transform: rotate(-6deg) scale(1.07);
+        box-shadow: 0 10px 20px rgba(245, 158, 11, 0.25);
     }
 
     .role-badge {
         display: inline-block;
-        padding: 0.25rem 0.75rem;
+        padding: 0.28rem 0.85rem;
         border-radius: 999px;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
         text-transform: uppercase;
+        letter-spacing: 0.04em;
         margin-bottom: 0.35rem;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+        transition: transform 0.2s ease;
+    }
+    .role-badge:hover {
+        transform: scale(1.03);
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] label {
+        padding: 0.45rem 0.65rem;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        transform: translateX(4px);
+        background-color: rgba(30, 62, 98, 0.08);
+        border-color: rgba(30, 62, 98, 0.22);
+    }
+
+    /* ==========================================================================
+       TOMBOL, TABS, GRAFIK, TABEL, EXPANDER & FORM MICROINTERACTIONS
+       ========================================================================== */
+    div.stButton > button,
+    div.stDownloadButton > button,
+    div[data-testid="stFormSubmitButton"] > button {
+        border-radius: 12px !important;
+        font-weight: 600 !important;
+        border: 1px solid rgba(148, 163, 184, 0.35) !important;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease !important;
+    }
+    div.stButton > button:hover,
+    div.stDownloadButton > button:hover,
+    div[data-testid="stFormSubmitButton"] > button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(30, 62, 98, 0.16) !important;
+        border-color: #2563EB !important;
+    }
+    div.stButton > button:active,
+    div.stDownloadButton > button:active,
+    div[data-testid="stFormSubmitButton"] > button:active {
+        transform: translateY(1px) scale(0.985);
+        box-shadow: 0 2px 6px rgba(30, 62, 98, 0.12) !important;
+    }
+
+    button[data-baseweb="tab"] {
+        border-radius: 10px 10px 0 0 !important;
+        padding: 0.55rem 1rem !important;
+        font-weight: 600 !important;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+    }
+    button[data-baseweb="tab"]:hover {
+        background-color: rgba(37, 99, 235, 0.08) !important;
+        transform: translateY(-1px);
+    }
+
+    div[data-testid="stPlotlyChart"],
+    div[data-testid="stDataFrame"],
+    div[data-testid="stForm"] {
+        border-radius: 16px;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        padding: 0.6rem;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+        animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    div[data-testid="stPlotlyChart"]:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+        border-color: rgba(59, 130, 246, 0.35);
+    }
+    div[data-testid="stForm"]:focus-within {
+        border-color: rgba(37, 99, 235, 0.45);
+        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.09);
+    }
+
+    div[data-testid="stExpander"] {
+        border-radius: 14px !important;
+        border: 1px solid rgba(148, 163, 184, 0.26) !important;
+        transition: box-shadow 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+    }
+    div[data-testid="stExpander"]:hover {
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+        border-color: rgba(30, 62, 98, 0.32) !important;
+    }
+
+    div[data-testid="stMetric"] {
+        padding: 0.85rem 1rem;
+        border-radius: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+        animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    div[data-testid="stMetric"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
+    }
+
+    div[data-testid="stAlert"] {
+        border-radius: 14px !important;
+        animation: fadeSlideUp 0.4s ease both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
     }
 </style>
 """, unsafe_allow_html=True)
@@ -440,7 +691,7 @@ if "last_sync" not in st.session_state:
 # ==============================================================================
 st.markdown(f"""
 <div class="hero-header">
-    <div class="realtime-pill">🟢 REAL-TIME DATABASE SYNC • Terakhir Sinkron: {datetime.now().strftime('%d %b %Y %H:%M:%S')} WIB</div>
+    <div class="realtime-pill"><span class="live-dot"></span> REAL-TIME DATABASE SYNC • Terakhir Sinkron: {datetime.now().strftime('%d %b %Y %H:%M:%S')} WIB</div>
     <h1>🎓 Sistem Pendukung Keputusan Seleksi KIP Kuliah</h1>
     <p><b>Universitas Lembah Dempo</b> • <i>Fuzzy Decision Support System (FDSS 15 Kriteria + Centroid Defuzzification)</i></p>
 </div>
@@ -451,11 +702,11 @@ st.markdown(f"""
 # ==============================================================================
 with st.sidebar:
     st.markdown("""
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:0.75rem;">
-        <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#0B192C,#1E3E62);display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid #F59E0B;">🎓</div>
+    <div class="sidebar-brand-wrap" style="display:flex;align-items:center;gap:12px;margin-bottom:0.75rem;">
+        <div class="sidebar-brand-icon">🎓</div>
         <div>
-            <div style="font-weight:800;font-size:0.95rem;color:#0F172A;">UNIVED KIP-Kuliah</div>
-            <div style="font-size:0.76rem;color:#64748B;">Multi-Portal SPK FDSS</div>
+            <div style="font-weight:800;font-size:0.95rem;color:inherit;">UNIVED KIP-Kuliah</div>
+            <div style="font-size:0.76rem;opacity:0.75;">Multi-Portal SPK FDSS</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -512,16 +763,16 @@ if selected_portal == "🌐 Publikasi Umum & Analitik Data":
     st.subheader("📢 Portal Informasi & Transparansi Seleksi KIP Kuliah")
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        st.markdown(f"<div class='kpi-card'><span>Total Pendaftar Masuk</span><h2>{len(df_pendaftar_pub)}</h2></div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='kpi-card kpi-1'><span>Total Pendaftar Masuk</span><h2>{len(df_pendaftar_pub)}</h2></div>", unsafe_allow_html=True)
     with k2:
         terverif = len(df_pendaftar_pub[df_pendaftar_pub["status_verifikasi"] == "Terverifikasi"]) if not df_pendaftar_pub.empty else 0
-        st.markdown(f"<div class='kpi-card'><span>Berkas Terverifikasi</span><h2 style='color:#2563EB;'>{terverif}</h2></div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='kpi-card kpi-2'><span>Berkas Terverifikasi</span><h2 style='color:#2563EB;'>{terverif}</h2></div>", unsafe_allow_html=True)
     with k3:
         ditetapkan = len(df_final_pub)
-        st.markdown(f"<div class='kpi-card'><span>Penerima Ditetapkan SK</span><h2 style='color:#059669;'>{ditetapkan}</h2></div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='kpi-card kpi-3'><span>Penerima Ditetapkan SK</span><h2 style='color:#059669;'>{ditetapkan}</h2></div>", unsafe_allow_html=True)
     with k4:
         prodi_count = df_pendaftar_pub["prodi"].dropna().nunique() if not df_pendaftar_pub.empty else 0
-        st.markdown(f"<div class='kpi-card'><span>Program Studi Terlibat</span><h2 style='color:#D97706;'>{prodi_count}</h2></div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='kpi-card kpi-4'><span>Program Studi Terlibat</span><h2 style='color:#D97706;'>{prodi_count}</h2></div>", unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
     tab_sk, tab_grafik, tab_cek = st.tabs([
