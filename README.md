@@ -6,7 +6,7 @@ Metode: *Fuzzy Decision Support System* (FDSS 15 Kriteria + *Trapezoidal/Triangu
 ---
 
 ## Link Aplikasi Web Streamlit
-- **Streamlit Community Cloud:** `https://kipkalysha-2026.streamlit.app/'
+- **Streamlit Community Cloud:** `https://kipk-alyshadwirahayu2431022.streamlit.app/'
 
 ---
 
