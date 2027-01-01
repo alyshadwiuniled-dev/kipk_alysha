@@ -224,10 +224,10 @@ st.markdown("""
     .kpi-card:hover h2 { transform: scale(1.04); }
 
     /* ==========================================================================
-       SIDEBAR RAPI, SEJAJAR PENUH, & BEBAS OVERFLOW/TERPOTONG
+       SIDEBAR RAPI, LEGA, BERKELAS & SEJAJAR PENUH
        ========================================================================== */
     section[data-testid="stSidebar"] {
-        border-right: 1px solid rgba(148, 163, 184, 0.22);
+        border-right: 1px solid rgba(148, 163, 184, 0.20);
     }
     section[data-testid="stSidebar"] * {
         box-sizing: border-box;
@@ -236,36 +236,48 @@ st.markdown("""
     section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
         overflow-x: hidden !important;
     }
+    section[data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    section[data-testid="stSidebar"] div[data-testid="stElementContainer"],
+    section[data-testid="stSidebar"] div.element-container {
+        margin-top: 0 !important;
+        margin-bottom: 0.55rem !important;
+    }
     section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {
-        gap: 0.7rem !important;
+        gap: 0.75rem !important;
     }
 
     .sidebar-brand-wrap {
         width: 100%;
         display: flex;
         align-items: center;
-        gap: 11px;
-        padding: 0.75rem 0.85rem;
-        border-radius: 14px;
+        gap: 13px;
+        padding: 0.9rem 1rem;
+        margin-bottom: 0.35rem;
+        border-radius: 16px;
         background: linear-gradient(135deg, rgba(11, 25, 44, 0.05), rgba(37, 99, 235, 0.06));
-        border: 1px solid rgba(148, 163, 184, 0.24);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
         transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
     }
     .sidebar-brand-wrap:hover {
         transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
         border-color: rgba(245, 158, 11, 0.45);
     }
     .sidebar-brand-icon {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
         flex-shrink: 0;
         border-radius: 12px;
         background: linear-gradient(135deg, #0B192C, #1E3E62);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 20px;
+        font-size: 21px;
         border: 2px solid #F59E0B;
         box-shadow: 0 4px 12px rgba(11, 25, 44, 0.16);
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -275,96 +287,114 @@ st.markdown("""
     }
 
     .sidebar-section-label {
-        font-size: 0.69rem;
+        font-size: 0.71rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        opacity: 0.62;
-        padding-left: 2px;
-        margin-top: 0.35rem;
-        margin-bottom: -0.25rem;
+        letter-spacing: 0.09em;
+        opacity: 0.65;
+        padding: 4px 4px 2px 4px;
+        margin: 0.5rem 0 0.25rem 0;
+        line-height: 1.4;
+        display: block;
     }
 
     .sidebar-role-card {
         width: 100%;
-        padding: 0.75rem 0.85rem;
-        border-radius: 14px;
-        background: rgba(148, 163, 184, 0.07);
+        padding: 0.9rem 1rem;
+        margin-bottom: 0.45rem;
+        border-radius: 16px;
+        background: rgba(148, 163, 184, 0.06);
         border: 1px solid rgba(148, 163, 184, 0.22);
-        transition: border-color 0.22s ease;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+        transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .sidebar-role-card:hover {
         border-color: rgba(59, 130, 246, 0.32);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
     }
     .sidebar-role-name {
         font-weight: 700;
-        font-size: 0.88rem;
-        margin-top: 0.35rem;
-        line-height: 1.35;
+        font-size: 0.9rem;
+        margin-top: 0.45rem;
+        line-height: 1.4;
     }
     .sidebar-role-hint {
-        font-size: 0.75rem;
+        font-size: 0.77rem;
         opacity: 0.78;
-        margin-top: 0.35rem;
-        line-height: 1.4;
+        margin-top: 0.5rem;
+        line-height: 1.5;
     }
 
     .role-badge {
         display: inline-block;
-        padding: 0.22rem 0.7rem;
+        padding: 0.26rem 0.78rem;
         border-radius: 999px;
-        font-size: 0.7rem;
+        font-size: 0.71rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
     }
 
-    /* Pastikan seluruh pilihan radio di sidebar selebar 100% secara seragam */
-    section[data-testid="stSidebar"] div[data-testid="stRadio"],
+    /* Pastikan seluruh pilihan radio di sidebar selebar 100%, rapi, dan lega */
+    section[data-testid="stSidebar"] div[data-testid="stRadio"] {
+        width: 100% !important;
+        margin-top: 0.15rem !important;
+        margin-bottom: 0.45rem !important;
+    }
     section[data-testid="stSidebar"] div[role="radiogroup"] {
         width: 100% !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
-        gap: 0.4rem !important;
+        gap: 0.55rem !important;
     }
-    section[data-testid="stSidebar"] div[role="radiogroup"] > label {
+    section[data-testid="stSidebar"] div[role="radiogroup"] > div {
+        width: 100% !important;
+    }
+    section[data-testid="stSidebar"] div[role="radiogroup"] label {
         width: 100% !important;
         max-width: 100% !important;
         box-sizing: border-box !important;
-        padding: 0.55rem 0.75rem !important;
+        padding: 0.65rem 0.85rem !important;
         margin: 0 !important;
-        border-radius: 11px !important;
-        border: 1px solid rgba(148, 163, 184, 0.20) !important;
-        background: rgba(148, 163, 184, 0.04);
+        border-radius: 12px !important;
+        border: 1px solid rgba(148, 163, 184, 0.24) !important;
+        background: rgba(148, 163, 184, 0.05) !important;
         transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
-        transform: translateX(2px);
-        background-color: rgba(37, 99, 235, 0.08);
-        border-color: rgba(37, 99, 235, 0.35) !important;
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        transform: translateX(3px);
+        background-color: rgba(37, 99, 235, 0.08) !important;
+        border-color: rgba(37, 99, 235, 0.36) !important;
     }
-    section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
-        background: linear-gradient(135deg, rgba(30, 62, 98, 0.13), rgba(37, 99, 235, 0.11));
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+        background: linear-gradient(135deg, rgba(30, 62, 98, 0.13), rgba(37, 99, 235, 0.11)) !important;
         border-color: rgba(37, 99, 235, 0.55) !important;
-        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.10);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.10);
         font-weight: 700;
     }
-    section[data-testid="stSidebar"] div[role="radiogroup"] > label p {
-        font-size: 0.84rem !important;
-        line-height: 1.35 !important;
+    section[data-testid="stSidebar"] div[role="radiogroup"] label p {
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
+    }
+
+    section[data-testid="stSidebar"] div[data-testid="stCheckbox"] {
+        padding: 0.25rem 0.15rem;
+        margin-top: 0.15rem !important;
+        margin-bottom: 0.25rem !important;
     }
 
     .sidebar-engine-pill {
         width: 100%;
-        padding: 0.65rem 0.8rem;
-        border-radius: 12px;
-        background: rgba(148, 163, 184, 0.07);
+        padding: 0.85rem 0.95rem;
+        margin-top: 0.45rem;
+        border-radius: 14px;
+        background: rgba(148, 163, 184, 0.06);
         border: 1px solid rgba(148, 163, 184, 0.22);
-        font-size: 0.74rem;
-        line-height: 1.6;
-        opacity: 0.88;
+        font-size: 0.75rem;
+        line-height: 1.75;
+        opacity: 0.9;
     }
 
     /* ==========================================================================
@@ -845,7 +875,7 @@ with st.sidebar:
     if st.session_state.logged_in:
         role_color = {"admin": "#DC2626", "operator": "#2563EB", "pendaftar": "#059669"}.get(st.session_state.user_role, "#475569")
         st.markdown(f"""
-        <div class="sidebar-role-card" style="border-left: 4px solid {role_color};">
+        <div class="sidebar-role-card">
             <span class="role-badge" style="background:{role_color}; color:white;">AKSES: {st.session_state.user_role.upper()}</span>
             <div class="sidebar-role-name">{st.session_state.nama_lengkap}</div>
         </div>
@@ -859,7 +889,7 @@ with st.sidebar:
             st.rerun()
     else:
         st.markdown("""
-        <div class="sidebar-role-card" style="border-left: 4px solid #475569;">
+        <div class="sidebar-role-card">
             <span class="role-badge" style="background:#475569; color:white;">AKSES: PUBLIKASI UMUM</span>
             <div class="sidebar-role-hint">Silakan login untuk mengakses portal Calon Pendaftar, Operator, atau Admin.</div>
         </div>
